@@ -1,0 +1,8 @@
+syntax = "proto3";
+
+package chess.movegen.v1;
+
+// INCIPIT TUT-03
+// Define the service MoveGenerator with the procedures LegalMoves, ValidateMove and EngineMove,
+// together with their request and response messages.
+// FINIS TUT-03
