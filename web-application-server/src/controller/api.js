@@ -1,5 +1,5 @@
 import { Hono } from "hono";
-import Board, { START } from "../board.js";
+import Board, { STARTFEN } from "../board.js";
 import { FenError } from "../errors.js";
 import {
   serializeBoard,
@@ -28,7 +28,7 @@ function serializePiece(piece) {
 
 board.get("/", (c) => {
   try {
-    const fen = c.req.query("fen") ?? START;
+    const fen = c.req.query("fen") ?? STARTFEN;
     return Response.json(serializeBoard(Board.parse(fen)));
   } catch (error) {
     return errorResponse(error);
@@ -36,7 +36,7 @@ board.get("/", (c) => {
 });
 
 board.get("/square", (c) => {
-  const fen = c.req.query("fen") ?? START;
+  const fen = c.req.query("fen") ?? STARTFEN;
   const square = c.req.query("square");
 
   if (square === undefined) {
@@ -69,7 +69,7 @@ board.get("/square", (c) => {
 });
 
 board.get("/pieces", (c) => {
-  const fen = c.req.query("fen") ?? START;
+  const fen = c.req.query("fen") ?? STARTFEN;
   const color = c.req.query("color");
 
   if (color !== undefined && color !== "white" && color !== "black") {

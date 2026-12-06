@@ -1,11 +1,11 @@
 import { describe, expect, test } from "bun:test";
 import Board from "../src/board.js";
 import { FenError } from "../src/errors.js";
-import { START } from "../src/board.js";
+import { STARTFEN } from "../src/board.js";
 
 describe("Board.parse", () => {
   test("parses a starting position and exposes its pieces and fields", () => {
-    const board = Board.parse(START);
+    const board = Board.parse(STARTFEN);
     expect(board.sideToMove).toBe("white");
     expect(board.castlingRights).toEqual({
       white: { kingside: true, queenside: true },
@@ -20,11 +20,11 @@ describe("Board.parse", () => {
     expect(board.pieceAt("e1").letter).toBe("K");
     expect(board.pieceAt("e5")).toBeNull();
     expect(board.isStartPosition()).toBe(true);
-    expect(board.toFen()).toBe(START);
+    expect(board.toFen()).toBe(STARTFEN);
   });
 
   test("accepts trimmed input and preserves the original FEN for serialization", () => {
-    const input = ` ${START} `;
+    const input = ` ${STARTFEN} `;
     expect(Board.parse(input).toFen()).toBe(input);
   });
 

@@ -1,6 +1,6 @@
 import * as grpc from "@grpc/grpc-js";
 import * as protoLoader from "@grpc/proto-loader";
-import { START } from "./board";
+import { STARTFEN } from "./board";
 
 const definition = protoLoader.loadSync(`${import.meta.dir}/../../../proto/move_generator.proto`, {
   enums: String,
@@ -17,6 +17,6 @@ const client = new MoveGenerator(process.env.MOVE_GENERATOR ?? "127.0.0.1:50051"
 // Turn gRPC status codes into errors of your model.
 // FINIS TUT-03
 
-client.LegalMoves({ fen: START, from: 'e2' }, (err, res) => {
+client.LegalMoves({ fen: STARTFEN, from: 'e2' }, (err, res) => {
   console.log('Response: ', res);
 })
