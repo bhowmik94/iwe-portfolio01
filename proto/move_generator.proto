@@ -6,3 +6,50 @@ package chess.movegen.v1;
 // Define the service MoveGenerator with the procedures LegalMoves, ValidateMove and EngineMove,
 // together with their request and response messages.
 // FINIS TUT-03
+
+service MoveGeneratorService {
+  rpc LegalMoves (LegalMovesRequest ) returns (LegalMovesResponse);
+  rpc ValidateMove (ValidateMoveRequest ) returns (ValidateMoveResponse);
+  rpc EngineMove (EngineMoveRequest ) returns (EngineMoveResponse);
+}
+
+message LegalMovesRequest {
+  string fen = 1;
+  optional string from = 2;
+}
+
+message LegalMovesResponse {
+  repeated Move moves = 1;
+}
+
+message ValidateMoveRequest {
+  string fen = 1;
+  Move move = 2;
+}
+
+message ValidateMoveResponse {
+  // Absent when the requested move is illegal.
+  Position position = 1;
+}
+
+message EngineMoveRequest {
+  string fen = 1;
+  optional int32 depth = 2;
+}
+
+message EngineMoveResponse {
+  Move move = 1;
+  Position position = 2;
+}
+
+message Move {
+  string from = 1;
+  string to = 2;
+  optional string promotion = 3;
+}
+
+message Position {
+  string fen = 1;
+  bool in_check = 2;
+  string status = 3;
+}

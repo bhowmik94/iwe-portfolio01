@@ -27,20 +27,30 @@ function statusOf(chess) {
 }
 
 function positionOf(chess) {
-  return { fen: chess.fen(), inCheck: chess.inCheck(), status: statusOf(chess) };
+  return {
+    fen: chess.fen(),
+    inCheck: chess.inCheck(),
+    status: statusOf(chess),
+  };
 }
 
 function checkSquare(square) {
-  if (!/^[a-h][1-8]$/.test(square)) throw new InvalidInput(`"${square}" is not a square`);
+  if (!/^[a-h][1-8]$/.test(square))
+    throw new InvalidInput(`"${square}" is not a square`);
 }
 
-const moveOf = ({ from, to, promotion }) => ({ from, to, promotion: promotion ?? null });
+const moveOf = ({ from, to, promotion }) => ({
+  from,
+  to,
+  promotion: promotion ?? null,
+});
 
 // Material balance from the view of the side to move, so negamax can negate it per ply.
 function material(chess) {
   let score = 0;
   for (const piece of chess.board().flat()) {
-    if (piece) score += (piece.color === chess.turn() ? 1 : -1) * VALUES[piece.type];
+    if (piece)
+      score += (piece.color === chess.turn() ? 1 : -1) * VALUES[piece.type];
   }
   return score;
 }
@@ -78,7 +88,8 @@ export function validateMove(fen, { from, to, promotion } = {}) {
   const chess = load(fen);
   checkSquare(from);
   checkSquare(to);
-  if (promotion != null && !"nbrq".includes(promotion)) throw new InvalidInput(`"${promotion}" is not a promotion piece`);
+  if (promotion != null && !"nbrq".includes(promotion))
+    throw new InvalidInput(`"${promotion}" is not a promotion piece`);
   try {
     chess.move({ from, to, promotion: promotion ?? undefined });
   } catch {
@@ -94,9 +105,11 @@ export function validateMove(fen, { from, to, promotion } = {}) {
  */
 export function engineMove(fen, depth = 2) {
   const chess = load(fen);
-  if (!Number.isInteger(depth) || depth < 1 || depth > 3) throw new InvalidInput(`depth must be 1, 2 or 3, not ${depth}`);
+  if (!Number.isInteger(depth) || depth < 1 || depth > 3)
+    throw new InvalidInput(`depth must be 1, 2 or 3, not ${depth}`);
   const moves = chess.moves({ verbose: true });
-  if (moves.length === 0) throw new GameOver(`the game is over (${statusOf(chess)})`);
+  if (moves.length === 0)
+    throw new GameOver(`the game is over (${statusOf(chess)})`);
 
   let bestScore = -Infinity;
   let best = [];

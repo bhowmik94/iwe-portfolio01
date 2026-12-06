@@ -2,7 +2,7 @@ import * as grpc from "@grpc/grpc-js";
 import * as protoLoader from "@grpc/proto-loader";
 import { GameOver, InvalidInput, engineMove, legalMoves, validateMove } from "./chess.js";
 
-const definition = protoLoader.loadSync(`${import.meta.dir}/../../proto/move_generator.proto`, {
+const definition = protoLoader.loadSync(`${import.meta.dir}/../proto/move_generator.proto`, {
   enums: String,
   defaults: true,
   oneofs: true,
