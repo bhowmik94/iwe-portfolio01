@@ -45,7 +45,6 @@ server.addService(MoveGenerator.service, {
     // INCIPIT TUT-03
     // Answer with the legal moves of the position, optionally of a single piece.
     // FINIS TUT-03
-
     try {
       const fen = call.request.fen;
       const from = call.request.from || undefined;

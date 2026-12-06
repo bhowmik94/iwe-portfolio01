@@ -1,11 +1,12 @@
 import { Hono } from "hono";
-import Board, { STARTFEN } from "../board.js";
+import Board, { STARTFEN } from "../model/board.js";
 import { FenError } from "../errors.js";
 import {
   serializeBoard,
   serializeError,
   serializeFenError,
 } from "../server-view/serialize.js";
+import { getLegalMoves } from "../model/move-generator.js";
 
 const board = new Hono();
 const SQUARE_PATTERN = /^[a-h][1-8]$/;
@@ -93,7 +94,20 @@ board.get("/pieces", (c) => {
   }
 });
 
+
 const api = new Hono();
 api.route("/board", board);
+
+api.get("/moves", async (c) => {
+  try {
+    const fen = c.req.query("fen") ?? STARTFEN;
+    const from = c.req.query("from");
+    const legalMoves = await getLegalMoves(fen, from);
+
+    return c.json(legalMoves);
+  } catch (error) {
+    return errorResponse(error);
+  }
+});
 
 export default api;
