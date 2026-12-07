@@ -1,7 +1,7 @@
-import Piece from "./piece.js";
-import { FenError } from "./errors.js";
+import Piece from "../piece.js";
+import { FenError } from "../errors.js";
 
-export const START = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+export const STARTFEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
 const FILES = ["a", "b", "c", "d", "e", "f", "g", "h"];
 const PIECE_LETTERS = "PNBRQKpnbrqk";
 const SYMBOLS = {
