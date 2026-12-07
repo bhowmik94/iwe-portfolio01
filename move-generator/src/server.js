@@ -71,9 +71,7 @@ server.addService(MoveGenerator.service, {
         });
       }
 
-      const promotion = reqMove.promotion
-        ? { promotion: rawMove.promotion }
-        : {};
+      const promotion = reqMove.promotion || null;
       const move = {
         from: reqMove.from,
         to: reqMove.to,
@@ -81,7 +79,7 @@ server.addService(MoveGenerator.service, {
       };
 
       const position = validateMove(fen, move);
-      callback(null, { position: position ? { position } : {} });
+      callback(null, position ? { position } : {});
     } catch (err) {
       callback(grpcError(err));
     }
@@ -94,10 +92,8 @@ server.addService(MoveGenerator.service, {
 
     try {
       const fen = call.request.fen;
-
       // keeps default depth value 2 intact for chess.js
       const depth = call.request.depth === 0 ? undefined : call.request.depth;
-
       const { move, position } = engineMove(fen, depth);
 
       callback(null, {
