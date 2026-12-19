@@ -17,10 +17,13 @@ app.onError((error, c) => {
     return Response.json(serializeFenError(error), { status: 400 });
   if (error instanceof GameNotFound)
     return Response.json(serializeError(error), { status: 404 });
-  if (error instanceof IllegalMove || error instanceof GameOver)
+  if (error instanceof GameOver)
     return Response.json(serializeError(error), { status: 409 });
+  if (error instanceof IllegalMove)
+    return Response.json(serializeError(error), { status: 422 });
   if (error instanceof ServiceUnavailable)
     return Response.json(serializeError(error), { status: 503 });
+  
   console.error(error);
   return Response.json(serializeError(error), { status: 500 });
 });
