@@ -15,5 +15,13 @@ class FenError extends Error {
   }
 }
 
+export class GameNotFound extends Error {
+  name = "GameNotFound";
+}
+
+export class IllegalMove extends Error {
+  name = "IllegalMove";
+}
+
 export { FenError };
 
