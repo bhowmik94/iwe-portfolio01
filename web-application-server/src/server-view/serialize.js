@@ -31,3 +31,12 @@ export function serializeFenError(error) {
     found: error.found,
   };
 }
+
+export function serializeGame(game) {
+  return {
+    id: game.id,
+    ...serializeBoard(game.board),
+    status: game.status,
+    lastMove: game.lastMove
+  }
+}
