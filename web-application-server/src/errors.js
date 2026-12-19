@@ -3,7 +3,7 @@ class FenError extends Error {
     const shown = found === null ? "the end of the FEN" : `"${found}"`;
     const marker = " ".repeat(at) + "^".repeat(length);
     super(
-      `Invalid FEN: expected ${expected} at index ${at}, but found ${shown} in "${fen}"`,
+      `Invalid FEN: expected ${expected} at index ${at}, but found ${shown}\n  ${fen}\n  ${marker}`,
     );
     this.name = "FenError";
     this.fen = fen;
@@ -24,4 +24,3 @@ export class IllegalMove extends Error {
 }
 
 export { FenError };
-
