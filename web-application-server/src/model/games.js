@@ -39,7 +39,7 @@ function isDraw(board) {
   return false;
 }
 
-export async function createGame(fen) {
+export async function createGame(fen = STARTFEN) {
   const board = Board.parse(fen);
   const legalMoves = await getLegalMoves(board.toFen());
 
