@@ -1,4 +1,5 @@
 import { Hono } from "hono";
+import games from "./games.js";
 import Board, { STARTFEN } from "../model/board.js";
 import { FenError } from "../errors.js";
 import {
@@ -106,6 +107,7 @@ board.get("/pieces", (c) => {
 });
 
 const api = new Hono();
+api.route("/games", games);
 api.route("/board", board);
 
 api.get("/moves", async (c) => {

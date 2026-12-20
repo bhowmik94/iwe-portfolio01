@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
-import Board from "../src/board.js";
+import Board from "../src/model/board.js";
 import { FenError } from "../src/errors.js";
-import { STARTFEN } from "../src/board.js";
+import { STARTFEN } from "../src/model/board.js";
 
 describe("Board.parse", () => {
   test("parses a starting position and exposes its pieces and fields", () => {
