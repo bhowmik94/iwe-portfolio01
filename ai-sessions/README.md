@@ -1,6 +1,6 @@
 # AI Usage Overview (`ai-sessions`)
 
-This folder contains records of AI assistance used for Portfolio 01 and Portfolio 02.
+This folder contains records of AI assistance used for Portfolio 01, Portfolio 02, and Portfolio 03.
 
 ## Portfolio 01
 
@@ -22,3 +22,10 @@ This folder contains records of AI assistance used for Portfolio 01 and Portfoli
 
 2. **Gemini — chat transcript**
    - Transcript: [`portfolio-02-gemini.pdf`](portfolio-02-gemini.pdf)
+
+## Portfolio 03
+
+1. **Codex — games model and client view**
+   - Session log: [`portfolio-03-codex.md`](portfolio-03-codex.md)
+   - Session link: <https://chatgpt.com/s/cx_6b27fa03566881919ea52ae5fa5a4cbc>
+   - Scope: the games model, HTTP routes, browser client, and live server checks.
